@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CODEVAULT · JavaScript源码混淆加密服务</title>
+<style>
+:root{--bg:#05070a;--ink:#e9eef6;--ink-2:#a3aebf;--ink-3:#6b7585;--line:rgba(255,255,255,.075);--line-2:rgba(255,255,255,.16);--cyan:#5eead4;--cyan-soft:rgba(94,234,212,.13);--gold:#d9b97c;--font-sans:'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;--font-mono:'SF Mono','Menlo','Consolas','Courier New',monospace;--font-en:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',sans-serif}*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(760px 520px at 80% 4%,rgba(94,234,212,.11),transparent 62%),radial-gradient(620px 460px at 4% 92%,rgba(92,146,255,.075),transparent 66%),radial-gradient(900px 620px at 52% 118%,rgba(217,185,124,.055),transparent 70%)}body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(circle at 50% 26%,#000 0%,transparent 76%);mask-image:radial-gradient(circle at 50% 26%,#000 0%,transparent 76%)}.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 28px}.nav{position:fixed;top:0;left:0;right:0;z-index:20;height:68px;background:rgba(6,8,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav-in{max-width:1200px;margin:0 auto;padding:0 28px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}.brand svg{width:26px;height:26px;flex:0 0 auto}.brand b{font-size:17px;font-weight:600;letter-spacing:.06em}.brand span{font-family:var(--font-en);font-size:11px;letter-spacing:.24em;color:var(--ink-3);border-left:1px solid var(--line-2);padding-left:10px;margin-left:2px}.nav-links{display:flex;align-items:center;gap:30px}.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14.5px;transition:color .25s cubic-bezier(.2,.8,.2,1)}.nav-links a:hover{color:var(--cyan)}.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;font-family:var(--font-sans);font-size:14.5px;font-weight:500;padding:11px 22px;border-radius:999px;border:1px solid transparent;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s,box-shadow .28s}.btn-primary{background:var(--cyan);color:#03171a;box-shadow:0 12px 34px -14px rgba(94,234,212,.7)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(94,234,212,.85)}.btn-ghost{border-color:var(--line-2);color:var(--ink)}.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,.ctab:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}.hero{padding:112px 0 76px;min-height:100vh;display:flex;align-items:center}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;width:100%}.eyebrow{font-family:var(--font-en);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:12px;margin-bottom:22px}.eyebrow::before{content:'';width:32px;height:1px;background:var(--cyan);opacity:.6}h1{font-size:clamp(36px,4.9vw,58px);line-height:1.08;letter-spacing:-.02em;font-weight:700;margin-bottom:20px}h1 em{font-style:normal;color:var(--cyan)}.lead{font-size:16px;line-height:1.8;color:var(--ink-2);max-width:470px}.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 30px}.facts{display:flex;flex-wrap:wrap;gap:14px 26px;border-top:1px solid var(--line);padding-top:22px}.facts li{list-style:none;display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink-3)}.facts svg{width:15px;height:15px;flex:0 0 auto}.code-card{position:relative;width:100%;max-width:530px;justify-self:end;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#0c121a 0%,#080c12 100%);box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(94,234,212,.06)}.code-card::after{content:'';position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;background:linear-gradient(180deg,rgba(94,234,212,.14),transparent);opacity:.7;animation:sweep 5.5s cubic-bezier(.2,.8,.2,1) infinite}@keyframes sweep{0%{transform:translateY(-120px);opacity:0}18%{opacity:.7}60%{transform:translateY(330px);opacity:0}100%{transform:translateY(330px);opacity:0}}.code-top{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.016);position:relative;z-index:2}.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16)}.dots i:first-child{background:rgba(94,234,212,.5)}.code-file{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);letter-spacing:.02em}.code-tabs{margin-left:auto;display:flex;gap:4px;background:rgba(255,255,255,.04);border-radius:999px;padding:3px}.ctab{border:0;cursor:pointer;background:transparent;color:var(--ink-3);font-family:var(--font-sans);font-size:12.5px;padding:5px 13px;border-radius:999px;transition:background .25s,color .25s}.ctab[aria-selected="true"]{background:rgba(94,234,212,.16);color:var(--cyan)}.code-body{position:relative;z-index:2;padding:18px 18px 16px;min-height:286px}pre{font-family:var(--font-mono);font-size:13px;line-height:1.75;white-space:pre;overflow-x:auto;display:none;color:#c7d0dd}pre.is-on{display:block}.k{color:#7ec8f0}.s{color:var(--gold)}.c{color:#4d5766}.fn{color:#eaf0f8;font-weight:600}.code-foot{position:relative;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:rgba(255,255,255,.016);font-family:var(--font-mono);font-size:12px;color:var(--ink-3)}.pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);flex:0 0 auto;animation:beat 1.9s ease-in-out infinite}@keyframes beat{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}.services{padding:6px 0 0;border-top:1px solid var(--line)}.sec-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:end;padding:72px 0 38px}.sec-head h2{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.015em;font-weight:600}.sec-head p{font-size:15.5px;line-height:1.8;color:var(--ink-2);max-width:520px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{position:relative;padding:26px 24px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(170deg,rgba(255,255,255,.035),rgba(255,255,255,.012));transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s}.card:hover{transform:translateY(-5px);border-color:rgba(94,234,212,.4);background:linear-gradient(170deg,rgba(94,234,212,.07),rgba(255,255,255,.015))}.card svg{width:22px;height:22px;flex:0 0 auto;color:var(--cyan);margin-bottom:18px}.card.soon svg{color:var(--ink-3)}.card h3{font-size:17px;font-weight:600;letter-spacing:.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-family:var(--font-en);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid rgba(217,185,124,.45);color:var(--gold)}.tag.dim{border-color:var(--line-2);color:var(--ink-3)}.card p{font-size:15px;line-height:1.75;color:var(--ink-2);margin-top:12px}.card ul{margin-top:16px;display:flex;flex-direction:column;gap:8px}.card li{list-style:none;font-size:13.5px;color:var(--ink-3);display:flex;gap:9px;align-items:flex-start}.card li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--cyan);opacity:.65;margin-top:9px;flex:0 0 auto}.card.soon li::before{background:var(--ink-3)}.flow{padding:64px 0 0}.flow-title{font-family:var(--font-en);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-3);margin-bottom:30px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}.steps::before{content:'';position:absolute;left:6px;right:6px;top:11px;height:1px;background:linear-gradient(90deg,rgba(94,234,212,.55),rgba(255,255,255,.1))}.step{position:relative;padding-top:34px}.step::before{content:'';position:absolute;top:5px;left:0;width:13px;height:13px;border-radius:50%;border:1px solid rgba(94,234,212,.6);background:#05070a;box-shadow:0 0 0 5px rgba(94,234,212,.08)}.step b{display:block;font-family:var(--font-mono);font-size:11.5px;color:var(--cyan);letter-spacing:.1em;margin-bottom:7px}.step h4{font-size:15.5px;font-weight:600;margin-bottom:6px}.step p{font-size:14px;line-height:1.7;color:var(--ink-3)}.foot{margin-top:76px;border-top:1px solid var(--line);padding:26px 0 42px}.foot-in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot p{font-size:12.5px;color:var(--ink-3)}.foot a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;transition:color .25s,border-color .25s}.foot a:hover{color:var(--cyan);border-color:var(--cyan)}.rise{animation:rise .85s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:.92;transform:translateY(12px)}to{opacity:1;transform:none}}.d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.2s}.d4{animation-delay:.28s}.d5{animation-delay:.36s}.d6{animation-delay:.44s}.cards .card:nth-child(1){animation-delay:.06s}.cards .card:nth-child(2){animation-delay:.14s}.cards .card:nth-child(3){animation-delay:.22s}.steps .step:nth-child(1){animation-delay:.08s}.steps .step:nth-child(2){animation-delay:.16s}.steps .step:nth-child(3){animation-delay:.24s}.steps .step:nth-child(4){animation-delay:.32s}@media (prefers-reduced-motion:reduce){.rise,.code-card::after,.pulse{animation:none}html{scroll-behavior:auto}}@media (max-width:980px){.hero{padding:96px 0 56px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:44px}.code-card{max-width:none;justify-self:stretch}.sec-head{grid-template-columns:1fr;gap:16px;padding:56px 0 30px;align-items:start}.cards{grid-template-columns:1fr;gap:16px}.steps{grid-template-columns:1fr 1fr;gap:26px 20px}.steps::before{display:none}.nav-links{display:none}}@media (max-width:520px){.wrap,.nav-in{padding:0 20px}.hero-cta{gap:10px}.btn{padding:10px 18px;font-size:14px}.steps{grid-template-columns:1fr}pre{font-size:12px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="码盾 CODEVAULT 首页">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.6 20 6v6.2c0 4.3-3.1 7.6-8 9.2-4.9-1.6-8-4.9-8-9.2V6l8-3.4Z" stroke="#5eead4" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M9.2 12.1l2.1 2.2 3.6-4.3" stroke="#5eead4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <b>码盾</b><span>CODEVAULT</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#service">加密服务</a>
+      <a href="#flow">加密流程</a>
+	  <a target="_blank" href="./test.html">测试文件</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact" style="display:none">获取加密试用</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow rise d1">Source Code Protection</p>
+        <h1 class="rise d2">JavaScript 源码<br /><em>加密交付</em></h1>
+        <p class="lead rise d3">
+          一次处理完成变量混淆、字符串加密与控制流保护，加密后的文件在浏览器、Node.js里照常运行，拿到代码的人也读不出你的业务逻辑。
+        </p>
+        <div class="hero-cta rise d4">
+          <a class="btn btn-primary" href="#contact">获取加密试用</a>
+          <a class="btn btn-ghost" href="#flow">查看加密流程</a>
+        </div>
+        <ul class="facts rise d5">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.4 17.1 4 11.7" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            全平台兼容运行
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.4 17.1 4 11.7" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            零运行时依赖
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6.5 9.4 17.1 4 11.7" stroke="#5eead4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            可绑定域名与有效期
+          </li>
+        </ul>
+      </div>
+
+      <div class="code-card rise d3">
+        <div class="code-top">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="code-file">app.js</span>
+          <div class="code-tabs" role="tablist" aria-label="加密前后代码对比">
+            <button class="ctab" role="tab" aria-selected="true" data-view="plain" type="button">明文源码</button>
+            <button class="ctab" role="tab" aria-selected="false" data-view="enc" type="button">加密产物</button>
+          </div>
+        </div>
+        <div class="code-body">
+<pre class="is-on" data-pane="plain"><span class="c">// 交付给客户的原始文件</span>
+<span class="k">const</span> LICENSE_KEY = <span class="s">"CV-8F3A-9921"</span>;
+
+<span class="k">async function</span> <span class="fn">verifyUser</span>(token) {
+  <span class="k">const</span> res = <span class="k">await</span> <span class="fn">fetch</span>(<span class="s">"/v1/auth"</span>, {
+    method: <span class="s">"POST"</span>,
+    body: JSON.<span class="fn">stringify</span>({ token })
+  });
+  <span class="k">if</span> (res.status !== <span class="s">200</span>) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">return</span> LICENSE_KEY.<span class="fn">startsWith</span>(<span class="s">"CV"</span>);
+}</pre>
+<pre data-pane="enc"><span class="c">// 加密后的交付文件</span>
+<span class="k">var</span> _0x4a2f=[<span class="s">"\x61\x75\x74\x68"</span>,<span class="s">"\x50\x4F\x53\x54"</span>,<span class="s">"CV"</span>];
+!<span class="k">function</span>(_0x1a,_0x4a2f){<span class="k">var</span> _0x3c=<span class="k">function</span>(_0x5d){
+  <span class="k">while</span>(--_0x5d){_0x1a[<span class="s">'push'</span>](_0x1a[<span class="s">'shift'</span>]());}
+}(++_0x4a2f);};
+<span class="k">function</span> <span class="fn">_0x9c</span>(_0x14,_0x22){_0x14=_0x14-<span class="s">0x0</span>;
+  <span class="k">return</span> _0x4a2f[_0x14];}
+<span class="k">var</span> _0x71=![]<span class="c">/* 反调试守卫已注入 */</span>;
+<span class="k">export</span> {_0x9c <span class="k">as</span> <span class="fn">verifyUser</span>};</pre>
+        </div>
+        <div class="code-foot">
+          <span class="pulse"></span>
+          dist/app.enc.js · 12.4 KB · 加密耗时 0.42s
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务区 -->
+  <section class="services" id="service">
+    <div class="wrap">
+
+      <div class="sec-head">
+        <h2>目前提供的加密能力</h2>
+        <p>现阶段专注于 JavaScript 文件的源码加密与授权保护，后续会陆续补充其他语言的源码保护方案，进展都在本页更新。</p>
+      </div>
+
+      <div class="cards">
+        <article class="card rise">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8 7.5 4.5 12 8 16.5M16 7.5 19.5 12 16 16.5M13.6 5.2l-3.2 13.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>JavaScript 文件加密 <span class="tag">已上线</span></h3>
+          <p>单文件、构建产物整包都可处理，输出即加密文件，无需改动原有调用方式。</p>
+          <ul>
+            <li>变量混淆 + 字符串加密 + 控制流扁平化</li>
+            <li>反调试与反格式化，阻断常规还原</li>
+            <li>授权绑定域名与有效期，到期自动失效</li>
+          </ul>
+        </article>
+
+        <article class="card soon rise">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4.5 6.2h9.2M4.5 12h15M4.5 17.8h6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <h3>TypeScript 产物加密 <span class="tag dim">规划中</span></h3>
+          <p>针对编译打包后的 js 产物沿用同一套加密链路，方案正在设计中。</p>
+          <ul>
+            <li>接入方式与现有流程保持一致</li>
+            <li>支持常见构建工具的输出目录</li>
+          </ul>
+        </article>
+
+        <article class="card soon rise">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3.4v17.2M4.6 7.8l14.8 8.4M19.4 7.8 4.6 16.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <h3>其他语言源码保护 <span class="tag dim">评估中</span></h3>
+          <p>Python、Java 等语言的源码加密与授权方案正在评估，上线后在本页公布。</p>
+          <ul>
+            <li>优先考虑工程侧的接入成本</li>
+            <li>可先留言说明你的技术栈与诉求</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="flow" id="flow">
+        <p class="flow-title">Encryption Workflow</p>
+        <div class="steps">
+          <div class="step rise">
+            <b>01</b>
+            <h4>提交源码</h4>
+            <p>上传 js 文件或整个构建目录。</p>
+          </div>
+          <div class="step rise">
+            <b>02</b>
+            <h4>选择策略</h4>
+            <p>按需勾选混淆强度、字符串加密与授权项。</p>
+          </div>
+          <div class="step rise">
+            <b>03</b>
+            <h4>生成产物</h4>
+            <p>输出加密文件与对应的校验清单。</p>
+          </div>
+          <div class="step rise">
+            <b>04</b>
+            <h4>本地验证</h4>
+            <p>在原环境中直接运行，确认行为一致。</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="foot" id="contact">
+        <div class="foot-in">
+          <p>码盾 CODEVAULT · JavaScript 源码加密服务</p>
+          <p>咨询与试用：<a href="mailto:148215481+magicfruit@users.noreply.github.com">148215481+magicfruit@users.noreply.github.com</a></p>
+          <p>© 2026 码盾 CODEVAULT</p>
+        </div>
+      </footer>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.ctab');
+  var panes = document.querySelectorAll('pre[data-pane]');
+  Array.prototype.forEach.call(tabs, function (tab) {
+    tab.addEventListener('click', function () {
+      var view = tab.getAttribute('data-view');
+      Array.prototype.forEach.call(tabs, function (t) {
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(panes, function (p) {
+        if (p.getAttribute('data-pane') === view) { p.classList.add('is-on'); }
+        else { p.classList.remove('is-on'); }
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
